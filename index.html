@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفاجأة عيد الميلاد ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <canvas id="particles-canvas"></canvas>
+
+  <main class="app-container">
+    <!-- 1) بوابة الباسورد -->
+    <section id="gate-screen" class="card">
+      <div class="badge">🔐 بوابة المفاجأة الخاصة</div>
+      <h1>مستعده لمفاجأه مختلفة</h1>
+      <p class="subtitle">
+        في تاريخ مميز هيفح ليكي المفاجاه ده✨
+      </p>
+
+      <div class="input-group">
+        <input
+          id="password-input"
+          class="pass-input"
+          type="text"
+          placeholder="••••••••••"
+          autocomplete="off"
+        />
+        <button id="unlock-btn" class="btn btn-primary" type="button">
+          افتحي المفاجأة 🎉
+        </button>
+      </div>
+
+      <button id="hint-btn" class="hint-btn" type="button">محتاجه تلميح</button>
+      <div id="error-msg" class="error-msg" role="alert"></div>
+    </section>
+
+    <!-- 2) صفحة التورتة والسهم والانفجار -->
+    <section id="cake-screen" class="card hidden">
+      <div class="badge">🎂 لحظة الانطلاق</div>
+      <h1>استعدي للمفاجأة! ✨</h1>
+      <p class="subtitle">
+        السهم متجه نحو التورتة.. لحظات وهتبدأ الاحتفالية 💫
+      </p>
+
+      <div id="stage-area" class="stage-area">
+        <div id="halo-ring" class="halo-ring"></div>
+        <div id="flash-ring" class="flash-ring"></div>
+
+        <!-- سهم SVG واقف قدام التورتة وينطلق عند الباسورد -->
+        <svg id="flying-arrow" class="flying-arrow ready" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="arrowShaft" x1="12" y1="108" x2="96" y2="24" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff5d8f" stop-opacity="0.15" />
+              <stop offset="55%" stop-color="#ffd166" />
+              <stop offset="100%" stop-color="#fff8d6" />
+            </linearGradient>
+            <linearGradient id="arrowHead" x1="72" y1="22" x2="104" y2="54" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fff8d6" />
+              <stop offset="100%" stop-color="#ff9f1c" />
+            </linearGradient>
+          </defs>
+          <path d="M10 110 Q46 84 76 44" stroke="url(#arrowShaft)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="6 6" />
+          <line x1="28" y1="92" x2="92" y2="28" stroke="#ffd166" stroke-width="6" stroke-linecap="round" />
+          <path d="M28 92 L15 85 L24 76 L33 84 Z" fill="#ff5d8f" />
+          <path d="M28 92 L35 105 L44 96 L36 87 Z" fill="#ff5d8f" />
+          <polygon points="103,17 67,26 94,53" fill="url(#arrowHead)" />
+        </svg>
+
+        <div id="cake-wrapper" class="cake-wrapper">
+          <div class="cake-toppers">
+            <span class="mini-star s1">✦</span>
+            <span class="mini-cherry">🍒</span>
+            <span class="mini-star s2">✦</span>
+          </div>
+
+          <div class="candles">
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle tall"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+          </div>
+
+          <div class="tier-top">
+            <div class="icing-drip"></div>
+            <div class="ribbon"></div>
+          </div>
+
+          <div class="tier-bottom">
+            <span class="sprinkle g"></span>
+            <span class="sprinkle p"></span>
+            <span class="sprinkle c"></span>
+            <span class="sprinkle g"></span>
+            <span class="sprinkle p"></span>
+          </div>
+
+          <div class="plate"></div>
+          <div class="plate-shadow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) صفحة العداد بعد انفجار التورتة -->
+    <section id="countdown-screen" class="card hidden">
+      <div class="badge">🎉 كل سنة وإنتي أجمل</div>
+      <h1 id="greeting-title">عيد ميلاد سعيد! ✨</h1>
+
+      <div id="wish-banner" class="wish-banner show">
+        🌟 حبيت أعملك حاجة مختلفة وأعرفك إني عملتلك المفاجأة دي مخصوص عشانك، ويارب تعجبك وتفرحي بيها ❤️
+كل سنة وإنتِ طيبة، وعقبال سنين كتير حلوة، وتفضلي دايمًا مبسوطة وناجحة، وتحققي كل اللي نفسك فيه. ❤️🎂🌟
+      </div>
+
+      <div class="counter-box">
+        <div class="counter-title">⏳ العد التنازلي ليوم الميلاد القادم</div>
+        <div class="counter-grid">
+          <div class="time-unit">
+            <span id="days" class="time-num">00</span>
+            <span class="time-label">يوم</span>
+          </div>
+          <div class="time-unit">
+            <span id="hours" class="time-num">00</span>
+            <span class="time-label">ساعة</span>
+          </div>
+          <div class="time-unit">
+            <span id="minutes" class="time-num">00</span>
+            <span class="time-label">دقيقة</span>
+          </div>
+          <div class="time-unit">
+            <span id="seconds" class="time-num">00</span>
+            <span class="time-label">ثانية</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <button id="replay-btn" class="btn btn-secondary" type="button">🔄 إعادة التورتة والانفجار</button>
+        <button id="mute-btn" class="btn btn-secondary" type="button">🔊 كتم / تشغيل الصوت</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
